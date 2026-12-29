@@ -1,0 +1,24 @@
+name: Build VST3
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Validate with pluginval
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip .
+          $vst = "build/VocalEqualizerRR_artefacts/Release/VST3/VOCAL-EQUALIZER-RR.vst3"
+          $p = Start-Process ./pluginval.exe -ArgumentList "--strictness-level 5 --validate-in-process --validate `"$vst`"" -Wait -PassThru -NoNewWindow
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VOCAL-EQUALIZER-RR-VST3
+          path: build/VocalEqualizerRR_artefacts/Release/VST3
