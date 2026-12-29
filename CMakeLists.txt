@@ -17,7 +17,7 @@ juce_add_plugin(VocalEqualizerRR
     PRODUCT_NAME "VOCAL-EQUALIZER-RR"
     VST3_CATEGORIES Fx EQ)
 
-target_sources(VocalEqualizerRR PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_sources(VocalEqualizerRR PRIVATE /PluginProcessor.cpp /PluginEditor.cpp)
 target_compile_definitions(VocalEqualizerRR PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(VocalEqualizerRR
